@@ -316,8 +316,8 @@ if (typeof dialog.showModal === 'function') {
   const targets = document.querySelectorAll('.project, .work-head h2, .profile-heading, .bio-copy p, .foot-top, .contact-links a');
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-  targets.forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', (i % 3) * 110 + 'ms'); io.observe(el); });
+  }, { threshold: .12, rootMargin: '0px 0px 18% 0px' });
+  targets.forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', (i % 3) * 70 + 'ms'); io.observe(el); });
   // Parallasse leggero sul marchio footer
   const mark = document.querySelector('.footer-mark');
   if (mark) {
