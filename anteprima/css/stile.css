@@ -258,3 +258,6 @@ footer #titolo-contatti .punto-quadrato { background-color:var(--mint); }
 
 /* Via la luce verdina nell'hero */
 .hero::before{display:none!important;animation:none!important}
+
+/* Hero: via clip-path sul titolo (può nasconderlo su iOS), resta cascata lettere */
+.hero h1{animation:none!important;clip-path:none!important}
