@@ -232,8 +232,8 @@ footer #titolo-contatti .punto-quadrato { background-color:var(--mint); }
   .hero::before{animation:glow-drift 9s ease-in-out infinite alternate}
   @keyframes glow-drift{from{transform:translateX(-3%) scale(1)}to{transform:translateX(3%) scale(1.12)}}
   .reveal{opacity:0}
-  .reveal.in{animation:reveal-in .95s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0ms)}
-  @keyframes reveal-in{from{opacity:0;transform:translateY(64px);clip-path:inset(12% 0 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+  .reveal.in{animation:reveal-in .7s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0ms)}
+  @keyframes reveal-in{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
   .frame img{transition:transform .8s cubic-bezier(.16,1,.3,1)}
   @media (hover:hover) and (pointer:fine){
     .project:hover .frame img{transform:scale(1.09)}
@@ -247,3 +247,14 @@ footer #titolo-contatti .punto-quadrato { background-color:var(--mint); }
   @keyframes marquee{to{transform:translateX(-50%)}}
   .footer-mark{transition:transform .2s linear}
 }
+
+/* Fix sfarfallio mobile: niente animazioni di sfondo grandi, reveal più leggero */
+@media (max-width:680px){
+  .hero::before{animation:none}
+  .marquee-track{animation-duration:38s}
+  .reveal.in{animation-duration:.55s}
+  @keyframes reveal-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+}
+
+/* Via la luce verdina nell'hero */
+.hero::before{display:none!important;animation:none!important}
