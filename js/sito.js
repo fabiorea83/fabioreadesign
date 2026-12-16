@@ -5,7 +5,8 @@ function mediaUrl(path) {
 }
 if (new URLSearchParams(location.search).get('lang') === 'en') {
   document.documentElement.lang = 'en';
-  document.querySelector('#preview-page').replaceChildren(document.querySelector('#english').content.cloneNode(true));
+  const englishTemplate = document.querySelector('#english');
+  if (englishTemplate) document.querySelector('#preview-page').replaceChildren(englishTemplate.content.cloneNode(true));
 }
 
 const projects = [...document.querySelectorAll('.project')];
