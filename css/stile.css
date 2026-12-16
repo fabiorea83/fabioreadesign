@@ -179,10 +179,6 @@ figcaption h3 a:hover { text-decoration:underline; text-decoration-thickness:1px
 }
 
 .hero { position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(54px,8vw,132px) }
-.hero::before {
-  content:""; position:absolute; z-index:-1; inset:0;
-  background:radial-gradient(ellipse at 86% 54%, #4de9c826, transparent 56%);
-}
 .hero::after {
   content:""; position:absolute; z-index:-1; pointer-events:none; width:clamp(170px,30vw,460px); aspect-ratio:1;
   right:4%; top:50%; transform:translateY(-50%) rotate(-15deg);
@@ -222,3 +218,7 @@ figcaption { transition:transform 300ms ease }
 .hero h1 .punto-quadrato { animation:none; }
 footer #titolo-contatti .punto-quadrato { background-color:var(--mint); }
 .foot-bottom nav a span[aria-hidden="true"] { font-family:Arial, sans-serif; font-variant-emoji:text; }
+
+/* Allineamento al live: hero a tutta larghezza, fondo uniforme. */
+.hero { width:100%; margin-inline:0; padding-inline:max(4.5%, calc((100% - 1390px) / 2)); }
+@media (max-width:680px) { .hero { padding-inline:5%; } }
